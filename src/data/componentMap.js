@@ -66,6 +66,32 @@ export const componentMap = [
     ]
   },
   {
+    category: "Advanced Navigation",
+    items: [
+      {
+        name: "Standard Tabs",
+        library: "shadcn/ui",
+        url: "https://ui.shadcn.com/docs/components/tabs",
+        description: "Inline tab switcher with zero animation lag.",
+        styleType: "standard-tabs"
+      },
+      {
+        name: "Apple Floating Dock",
+        library: "Aceternity UI",
+        url: "https://ui.aceternity.com/components/floating-dock",
+        description: "A hovering dock that scales icons on mouse hover.",
+        styleType: "floating-dock-preview"
+      },
+      {
+        name: "Expandable Sidebar",
+        library: "Aceternity UI",
+        url: "https://ui.aceternity.com/components/sidebar",
+        description: "A collapsible layout sidebar with smooth transitions.",
+        styleType: "sidebar-preview"
+      }
+    ]
+  },
+  {
     category: "Shaders & Backgrounds",
     items: [
       {
@@ -88,6 +114,58 @@ export const componentMap = [
         url: "https://www.reactbits.dev/backgrounds",
         description: "Floating canvas particle nodes with mouse linkages.",
         styleType: "particle-bg"
+      }
+    ]
+  },
+  {
+    category: "Interactive Feedback & Loaders",
+    items: [
+      {
+        name: "Math Curve Loader",
+        library: "Paidax Loaders",
+        url: "https://paidax01.github.io/math-curve-loaders/",
+        description: "Canvas loaders rendering curves from mathematical equations.",
+        styleType: "math-loader"
+      },
+      {
+        name: "Shimmer Loader",
+        library: "Design OS / Craft",
+        url: "https://github.com/rudy0Z/ai-design-workflow",
+        description: "Mandatory skeletal loading shimmer for async content.",
+        styleType: "shimmer-loader-preview"
+      },
+      {
+        name: "Status Banner",
+        library: "Design OS / Craft",
+        url: "https://github.com/rudy0Z/ai-design-workflow",
+        description: "Vibrant status indicators for online, offline, and conflict.",
+        styleType: "status-banner-preview"
+      }
+    ]
+  },
+  {
+    category: "Text & Typography Effects",
+    items: [
+      {
+        name: "Kinetic Typography",
+        library: "Space Type",
+        url: "https://spacetypegenerator.com",
+        description: "Generates kinetic, twisting text maps dynamically.",
+        styleType: "kinetic-text"
+      },
+      {
+        name: "Text Shiver Effect",
+        library: "Fancy Components",
+        url: "https://www.fancycomponents.dev",
+        description: "Letters shiver slightly on mouse hover for organic feel.",
+        styleType: "shiver-text"
+      },
+      {
+        name: "Code Token Snippet",
+        library: "Design OS / Tokens",
+        url: "https://github.com/rudy0Z/ai-design-workflow",
+        description: "Formatted syntax block showing design tokens as code.",
+        styleType: "code-token"
       }
     ]
   }

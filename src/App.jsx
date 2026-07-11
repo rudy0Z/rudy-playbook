@@ -424,6 +424,44 @@ export default function App() {
                             {item.styleType === 'particle-bg' && (
                               <div className="particle-bg" />
                             )}
+                            {item.styleType === 'standard-tabs' && (
+                              <div className="standard-tabs">
+                                <span className="tab-node active">Tab A</span>
+                                <span className="tab-node">Tab B</span>
+                              </div>
+                            )}
+                            {item.styleType === 'floating-dock-preview' && (
+                              <div className="floating-dock-preview">
+                                <div className="dock-icon" />
+                                <div className="dock-icon" />
+                                <div className="dock-icon" />
+                              </div>
+                            )}
+                            {item.styleType === 'sidebar-preview' && (
+                              <div className="sidebar-preview">
+                                <div className="sidebar-node" style={{ width: '80%' }} />
+                                <div className="sidebar-node" style={{ width: '50%' }} />
+                                <div className="sidebar-node" style={{ width: '60%' }} />
+                              </div>
+                            )}
+                            {item.styleType === 'math-loader' && (
+                              <div className="math-loader" />
+                            )}
+                            {item.styleType === 'shimmer-loader-preview' && (
+                              <div className="shimmer-loader-preview" />
+                            )}
+                            {item.styleType === 'status-banner-preview' && (
+                              <div className="status-banner-preview">OFFLINE MODE</div>
+                            )}
+                            {item.styleType === 'kinetic-text' && (
+                              <div className="kinetic-text">TWIST</div>
+                            )}
+                            {item.styleType === 'shiver-text' && (
+                              <div className="shiver-text">SHIVER</div>
+                            )}
+                            {item.styleType === 'code-token' && (
+                              <div className="code-token">sys.space.gap</div>
+                            )}
                           </div>
 
                           {/* Metadata */}
