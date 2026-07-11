@@ -1,16 +1,45 @@
-# React + Vite
+# Rudy's Visual Playbook
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+An interactive, visual dashboard representing your AI-Native Design OS & Playbook. This project is built as a separate human-friendly interface, while keeping the main design skills monorepo pure markdown + runtime engine for AI agents.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🛠️ Tech Stack
+*   **Vite + React** (JavaScript)
+*   **Vanilla CSS** (Fluid properties, custom dark theme, and grid systems)
+*   **Lucide React** (Clean, minimalist icons)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🎨 Key Features
+1.  **Overview & Conductor Metrics:** Visualizes the 11-Phase Design OS pipeline.
+2.  **Organized Component Bookmarks:** A fully searchable and filterable database of your curated design systems, visual references, animation engines, and WebGL shader libraries.
+3.  **Anatomy Inspector:** Hover over card sections to view mapped design tokens (`sys.space`, `comp.card`) and layout rules in real time.
+4.  **Auto-Spacing Playground:** An interactive demonstration showing how *Prop Independence* prevents layout drift.
+5.  **8 Mandatory States Triage:** Toggle a card component through the 8 mandatory states (*Loading shimmer, Empty, Error, Overflow, Partial data, Offline, Disabled, Conflict*) to inspect the visual overrides.
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 🚀 Running Locally
+1.  Install dependencies:
+    ```bash
+    npm install
+    ```
+2.  Start the development server:
+    ```bash
+    npm run dev
+    ```
+3.  Build for production:
+    ```bash
+    npm run build
+    ```
+
+---
+
+## 📦 How to Push to GitHub
+I have already initialized Git and set your remote to `https://github.com/rudy0Z/rudy-playbook.git`. To push:
+1.  Create a blank repository named `rudy-playbook` on your GitHub account (`rudy0Z`).
+2.  Run the following command in this directory:
+    ```bash
+    git push -u origin main
+    ```
