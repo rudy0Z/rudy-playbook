@@ -4,26 +4,22 @@ import {
   Layers, 
   Grid, 
   Map, 
-  BookOpen, 
-  HelpCircle, 
   Search, 
   ChevronRight, 
   ExternalLink,
   Info,
-  Maximize2,
   AlertCircle,
   WifiOff,
   RefreshCw,
-  EyeOff,
   FolderOpen,
-  MousePointer,
-  CheckCircle,
-  FileCode
+  CheckCircle
 } from 'lucide-react';
 import { bookmarks } from './data/bookmarks';
+import { componentMap } from './data/componentMap';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
+  const [activeSubTab, setActiveSubTab] = useState('bookmarks'); // 'bookmarks' or 'matrix'
   
   // Bookmarks State
   const [searchQuery, setSearchQuery] = useState('');
@@ -229,112 +225,249 @@ export default function App() {
         {activeTab === 'bookmarks' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             
-            {/* Header / Search Controls */}
+            {/* Header Controls */}
             <div className="glass-panel" style={{ padding: '24px', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 <h2 style={{ fontSize: '20px', fontWeight: '800' }}>Component Directory & Bookmarks</h2>
                 <p style={{ fontSize: '12px', color: 'hsl(var(--text-secondary))' }}>Quickly search and jump directly to documentation for similar UI elements.</p>
               </div>
 
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
-                {/* Search input */}
-                <div style={{ position: 'relative', minWidth: '240px' }}>
-                  <Search size={16} color="hsl(var(--text-secondary))" style={{ position: 'absolute', left: '12px', top: '12px' }} />
-                  <input
-                    type="text"
-                    placeholder="Search components or tags..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    style={{
-                      width: '100%',
-                      background: 'rgba(255, 255, 255, 0.03)',
-                      border: '1px solid hsl(var(--border))',
-                      borderRadius: 'var(--radius-sm)',
-                      padding: '10px 12px 10px 38px',
-                      color: 'white',
-                      fontSize: '13px',
-                      outline: 'none'
-                    }}
-                  />
-                </div>
-                {/* Category selectors */}
-                <div style={{ display: 'flex', gap: '4px', overflowX: 'auto', paddingBottom: '4px' }}>
-                  {categories.map(cat => (
-                    <button
-                      key={cat}
-                      onClick={() => setSelectedCategory(cat)}
-                      style={{
-                        padding: '6px 12px',
-                        fontSize: '12px',
-                        fontWeight: '500',
-                        borderRadius: 'var(--radius-sm)',
-                        border: '1px solid',
-                        borderColor: selectedCategory === cat ? 'hsl(var(--primary))' : 'hsl(var(--border))',
-                        background: selectedCategory === cat ? 'hsl(var(--primary-glow))' : 'transparent',
-                        color: selectedCategory === cat ? 'white' : 'hsl(var(--text-secondary))',
-                        cursor: 'pointer',
-                        whiteSpace: 'nowrap'
-                      }}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Bookmarks Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
-              {filteredBookmarks.map(b => (
-                <a 
-                  key={b.name} 
-                  href={b.url} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="glass-panel" 
+              {/* Sub-tab Switcher */}
+              <div style={{ display: 'flex', background: 'rgba(255,255,255,0.03)', padding: '4px', borderRadius: 'var(--radius-sm)', border: '1px solid hsl(var(--border))' }}>
+                <button
+                  onClick={() => setActiveSubTab('bookmarks')}
                   style={{
-                    padding: '20px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '12px',
-                    textDecoration: 'none',
-                    color: 'inherit',
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    border: 'none',
+                    borderRadius: '4px',
+                    background: activeSubTab === 'bookmarks' ? 'hsl(var(--primary))' : 'transparent',
+                    color: 'white',
+                    cursor: 'pointer',
                     transition: 'var(--transition)'
                   }}
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ 
-                      fontSize: '10px', 
-                      fontWeight: '700', 
-                      padding: '2px 8px', 
-                      background: 'rgba(255,255,255,0.05)', 
-                      borderRadius: 'var(--radius-full)',
-                      color: 'hsl(var(--text-secondary))'
-                    }}>
-                      {b.category}
-                    </span>
-                    <ExternalLink size={14} color="hsl(var(--text-muted))" />
-                  </div>
-                  
-                  <h3 style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>{b.name}</h3>
-                  <p style={{ fontSize: '12px', color: 'hsl(var(--text-secondary))', lineHeight: '1.4', flex: 1 }}>{b.description}</p>
-                  
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                    {b.tags.map(t => (
-                      <span key={t} style={{ fontSize: '9px', color: 'hsl(var(--primary))', background: 'hsl(var(--primary-glow))', padding: '1px 6px', borderRadius: '4px' }}>
-                        #{t}
-                      </span>
-                    ))}
-                  </div>
-                </a>
-              ))}
-              {filteredBookmarks.length === 0 && (
-                <div className="glass-panel" style={{ gridColumn: '1/-1', padding: '40px', textAlign: 'center', color: 'hsl(var(--text-muted))' }}>
-                  No resources match your search or filters.
-                </div>
-              )}
+                  Resource Links
+                </button>
+                <button
+                  onClick={() => setActiveSubTab('matrix')}
+                  style={{
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    border: 'none',
+                    borderRadius: '4px',
+                    background: activeSubTab === 'matrix' ? 'hsl(var(--accent))' : 'transparent',
+                    color: 'white',
+                    cursor: 'pointer',
+                    transition: 'var(--transition)'
+                  }}
+                >
+                  Visual Component Map
+                </button>
+              </div>
             </div>
 
+            {/* RENDER TAB 2.1: RESOURCE LINKS BOOKMARKS */}
+            {activeSubTab === 'bookmarks' && (
+              <>
+                {/* Search & Filters */}
+                <div className="glass-panel" style={{ padding: '16px', display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ position: 'relative', minWidth: '280px' }}>
+                    <Search size={16} color="hsl(var(--text-secondary))" style={{ position: 'absolute', left: '12px', top: '12px' }} />
+                    <input
+                      type="text"
+                      placeholder="Search bookmarks or tags..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      style={{
+                        width: '100%',
+                        background: 'rgba(255, 255, 255, 0.03)',
+                        border: '1px solid hsl(var(--border))',
+                        borderRadius: 'var(--radius-sm)',
+                        padding: '10px 12px 10px 38px',
+                        color: 'white',
+                        fontSize: '13px',
+                        outline: 'none'
+                      }}
+                    />
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '4px', overflowX: 'auto', maxWidth: '100%' }}>
+                    {categories.map(cat => (
+                      <button
+                        key={cat}
+                        onClick={() => setSelectedCategory(cat)}
+                        style={{
+                          padding: '6px 12px',
+                          fontSize: '12px',
+                          fontWeight: '500',
+                          borderRadius: 'var(--radius-sm)',
+                          border: '1px solid',
+                          borderColor: selectedCategory === cat ? 'hsl(var(--primary))' : 'hsl(var(--border))',
+                          background: selectedCategory === cat ? 'hsl(var(--primary-glow))' : 'transparent',
+                          color: selectedCategory === cat ? 'white' : 'hsl(var(--text-secondary))',
+                          cursor: 'pointer',
+                          whiteSpace: 'nowrap'
+                        }}
+                      >
+                        {cat}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Grid */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '16px' }}>
+                  {filteredBookmarks.map(b => (
+                    <a 
+                      key={b.name} 
+                      href={b.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="glass-panel" 
+                      style={{
+                        padding: '20px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '12px',
+                        textDecoration: 'none',
+                        color: 'inherit',
+                        transition: 'var(--transition)'
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <span style={{ 
+                          fontSize: '10px', 
+                          fontWeight: '700', 
+                          padding: '2px 8px', 
+                          background: 'rgba(255,255,255,0.05)', 
+                          borderRadius: 'var(--radius-full)',
+                          color: 'hsl(var(--text-secondary))'
+                        }}>
+                          {b.category}
+                        </span>
+                        <ExternalLink size={14} color="hsl(var(--text-muted))" />
+                      </div>
+                      
+                      <h3 style={{ fontSize: '16px', fontWeight: '700', color: 'white' }}>{b.name}</h3>
+                      <p style={{ fontSize: '12px', color: 'hsl(var(--text-secondary))', lineHeight: '1.4', flex: 1 }}>{b.description}</p>
+                      
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
+                        {b.tags.map(t => (
+                          <span key={t} style={{ fontSize: '9px', color: 'hsl(var(--primary))', background: 'hsl(var(--primary-glow))', padding: '1px 6px', borderRadius: '4px' }}>
+                            #{t}
+                          </span>
+                        ))}
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {/* RENDER TAB 2.2: VISUAL COMPONENT MAP */}
+            {activeSubTab === 'matrix' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
+                {componentMap.map(categoryGroup => (
+                  <div key={categoryGroup.category}>
+                    <h3 style={{ fontSize: '18px', fontWeight: '800', marginBottom: '16px', borderBottom: '1px solid hsl(var(--border))', paddingBottom: '8px', color: 'hsl(var(--accent))' }}>
+                      {categoryGroup.category}
+                    </h3>
+                    
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '16px' }}>
+                      {categoryGroup.items.map(item => (
+                        <div 
+                          key={item.name} 
+                          className="glass-panel" 
+                          style={{ 
+                            padding: '20px', 
+                            display: 'flex', 
+                            flexDirection: 'column', 
+                            justifyContent: 'space-between',
+                            height: '280px'
+                          }}
+                        >
+                          {/* Live CSS Preview Container */}
+                          <div className="demo-preview-box">
+                            {item.styleType === 'standard-btn' && (
+                              <button className="standard-btn">Standard button</button>
+                            )}
+                            {item.styleType === 'gradient-border-btn' && (
+                              <button className="gradient-border-btn">Gradient Border</button>
+                            )}
+                            {item.styleType === 'shiny-btn' && (
+                              <button className="shiny-btn">Shiny Hover</button>
+                            )}
+                            {item.styleType === 'creative-uiverse-btn' && (
+                              <button className="creative-uiverse-btn">Bounce Up</button>
+                            )}
+                            {item.styleType === 'standard-card' && (
+                              <div className="standard-card" />
+                            )}
+                            {item.styleType === 'neon-card' && (
+                              <div className="neon-card" />
+                            )}
+                            {item.styleType === 'brutalist-card' && (
+                              <div className="brutalist-card" />
+                            )}
+                            {item.styleType === 'spotlight-card' && (
+                              <div className="spotlight-card" />
+                            )}
+                            {item.styleType === 'aurora-bg' && (
+                              <div className="aurora-bg" />
+                            )}
+                            {item.styleType === 'shader-bg' && (
+                              <div className="shader-bg" />
+                            )}
+                            {item.styleType === 'particle-bg' && (
+                              <div className="particle-bg" />
+                            )}
+                          </div>
+
+                          {/* Metadata */}
+                          <div>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                              <h4 style={{ fontSize: '15px', fontWeight: '700', color: 'white' }}>{item.name}</h4>
+                              <span style={{ fontSize: '10px', color: 'hsl(var(--text-secondary))', fontWeight: '500' }}>{item.library}</span>
+                            </div>
+                            <p style={{ fontSize: '11px', color: 'hsl(var(--text-secondary))', marginTop: '6px', lineHeight: '1.4' }}>
+                              {item.description}
+                            </p>
+                          </div>
+
+                          {/* Redirect trigger */}
+                          <a 
+                            href={item.url} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            style={{ 
+                              marginTop: '12px',
+                              display: 'flex', 
+                              alignItems: 'center', 
+                              justifyContent: 'center', 
+                              gap: '6px', 
+                              padding: '8px 12px', 
+                              background: 'rgba(255,255,255,0.03)', 
+                              border: '1px solid hsl(var(--border))', 
+                              borderRadius: 'var(--radius-sm)', 
+                              color: 'white', 
+                              fontSize: '11px', 
+                              fontWeight: '600', 
+                              textDecoration: 'none',
+                              transition: 'var(--transition)'
+                            }}
+                          >
+                            <ExternalLink size={12} /> View Documentation
+                          </a>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -366,7 +499,7 @@ export default function App() {
                   className={`anatomy-element ${hoveredElement === 'header' ? 'highlighted' : ''}`}
                   onMouseEnter={() => setHoveredElement('header')}
                   onMouseLeave={() => setHoveredElement(null)}
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '4px', borderRadius: '4px' }}
+                  style={{ display: 'flex', alignItems: 'center', justifyItems: 'center', justifyContent: 'space-between', padding: '4px', borderRadius: '4px' }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <div style={{ width: '28px', height: '28px', borderRadius: '50%', background: 'hsl(var(--primary))' }} />
@@ -383,7 +516,7 @@ export default function App() {
                   className={`anatomy-element ${hoveredElement === 'media' ? 'highlighted' : ''}`}
                   onMouseEnter={() => setHoveredElement('media')}
                   onMouseLeave={() => setHoveredElement(null)}
-                  style={{ height: '140px', background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%)', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4px' }}
+                  style={{ height: '140px', background: 'linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%)', borderRadius: 'var(--radius-md)', display: 'flex', alignItems: 'center', justifyItems: 'center', justifyContent: 'center', padding: '4px' }}
                 >
                   <Layers size={32} color="hsl(var(--primary))" />
                 </div>
@@ -694,7 +827,7 @@ export default function App() {
               </div>
 
               {/* Renders card */}
-              <div style={{ background: 'rgba(0,0,0,0.2)', border: '1px dashed hsl(var(--border))', borderRadius: 'var(--radius-lg)', padding: '40px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ background: 'rgba(0,0,0,0.2)', border: '1px dashed hsl(var(--border))', borderRadius: 'var(--radius-lg)', padding: '40px', display: 'flex', alignItems: 'center', justifyItems: 'center', justifyContent: 'center' }}>
                 
                 {/* LOADING STATE */}
                 {cardState === 'loading' && (
@@ -738,7 +871,7 @@ export default function App() {
                         </p>
                       </div>
                     </div>
-                    <button style={{ padding: '8px 12px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: 'var(--radius-sm)', color: 'white', fontSize: '11px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                    <button style={{ padding: '8px 12px', background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.2)', borderRadius: 'var(--radius-sm)', color: 'white', fontSize: '11px', fontWeight: '600', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyItems: 'center', justifyContent: 'center', gap: '6px' }}>
                       <RefreshCw size={12} /> Retry Validation
                     </button>
                   </div>
