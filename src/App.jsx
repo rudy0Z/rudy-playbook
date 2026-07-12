@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { bookmarks } from './data/bookmarks';
 import { componentMap } from './data/componentMap';
+import { openSystems } from './data/openSystems';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -266,6 +267,22 @@ export default function App() {
                 >
                   Visual Component Map
                 </button>
+                <button
+                  onClick={() => setActiveSubTab('systems')}
+                  style={{
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    border: 'none',
+                    borderRadius: '4px',
+                    background: activeSubTab === 'systems' ? 'hsl(var(--success))' : 'transparent',
+                    color: 'white',
+                    cursor: 'pointer',
+                    transition: 'var(--transition)'
+                  }}
+                >
+                  App-Specific Design Systems
+                </button>
               </div>
             </div>
 
@@ -504,6 +521,82 @@ export default function App() {
                     </div>
                   </div>
                 ))}
+              </div>
+            )}
+
+            {/* RENDER TAB 2.3: APP-SPECIFIC DESIGN SYSTEMS */}
+            {activeSubTab === 'systems' && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+                <div className="glass-panel" style={{ padding: '20px', display: 'flex', gap: '12px', alignItems: 'center', background: 'rgba(16, 185, 129, 0.02)', borderColor: 'rgba(16, 185, 129, 0.2)' }}>
+                  <Info size={16} color="hsl(var(--success))" />
+                  <p style={{ fontSize: '12px', color: 'hsl(var(--text-secondary))', margin: 0 }}>
+                    These brand-grade design systems are sourced directly from the <strong>open-design.ai</strong> repository. Use them to match your AI coding agent's visual output (colors, layouts, spacing tokens) to specific app styles.
+                  </p>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '20px' }}>
+                  {openSystems.map(sys => (
+                    <div 
+                      key={sys.name} 
+                      className="glass-panel" 
+                      style={{ 
+                        padding: '24px', 
+                        display: 'flex', 
+                        flexDirection: 'column', 
+                        justifyContent: 'space-between',
+                        gap: '16px',
+                        borderLeft: '4px solid hsl(var(--success))'
+                      }}
+                    >
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <h3 style={{ fontSize: '18px', fontWeight: '800', color: 'white', margin: 0 }}>{sys.name}</h3>
+                          <span style={{ 
+                            fontSize: '10px', 
+                            fontWeight: '700', 
+                            padding: '2px 8px', 
+                            background: 'rgba(16, 185, 129, 0.1)', 
+                            color: 'hsl(var(--success))',
+                            borderRadius: 'var(--radius-full)'
+                          }}>
+                            {sys.category}
+                          </span>
+                        </div>
+                        <p style={{ fontSize: '12px', color: 'hsl(var(--text-secondary))', lineHeight: '1.5' }}>
+                          {sys.desc}
+                        </p>
+                      </div>
+
+                      <div style={{ padding: '10px', background: 'rgba(0,0,0,0.2)', borderRadius: '4px', border: '1px solid hsl(var(--border))' }}>
+                        <div style={{ fontSize: '9px', color: 'hsl(var(--text-muted))', fontWeight: '700', letterSpacing: '0.05em', textTransform: 'uppercase' }}>Visual Signature</div>
+                        <div style={{ fontSize: '11px', color: 'white', marginTop: '2px', fontWeight: '500' }}>{sys.brandStyle}</div>
+                      </div>
+
+                      <a 
+                        href={sys.url} 
+                        target="_blank" 
+                        rel="noopener noreferrer" 
+                        style={{ 
+                          display: 'flex', 
+                          alignItems: 'center', 
+                          justifyContent: 'center', 
+                          gap: '6px', 
+                          padding: '10px 14px', 
+                          background: 'rgba(255,255,255,0.03)', 
+                          border: '1px solid hsl(var(--border))', 
+                          borderRadius: 'var(--radius-sm)', 
+                          color: 'white', 
+                          fontSize: '12px', 
+                          fontWeight: '600', 
+                          textDecoration: 'none',
+                          transition: 'var(--transition)'
+                        }}
+                      >
+                        <ExternalLink size={14} /> Get open-design Files
+                      </a>
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
