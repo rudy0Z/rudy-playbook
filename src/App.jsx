@@ -1111,6 +1111,68 @@ export default function App() {
               </div>
             </div>
 
+            {/* 3. CSS Shadow Elevations Guide */}
+            <div className="glass-panel" style={{ padding: '30px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div>
+                <h3 style={{ fontSize: '18px', fontWeight: '700' }}>CSS Shadow Elevation Contracts</h3>
+                <p style={{ fontSize: '12px', color: 'hsl(var(--text-secondary))' }}>
+                  Comparing standard "vibe-coded" single shadows with premium, layered ambient shadows and saturated dark-mode glows.
+                </p>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
+                {/* Type 1: Harsh Single Shadow */}
+                <div className="shadow-flat-harsh" style={{ padding: '24px', background: 'rgba(255,255,255,0.01)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div style={{ fontSize: '13px', fontWeight: '800', color: 'hsl(var(--error))' }}>1. Harsh Single Shadow</div>
+                  <p style={{ fontSize: '11px', color: 'hsl(var(--text-secondary))', lineHeight: '1.4' }}>
+                    Generic single-offset shadow. Looks muddy, flat, and lacks organic ambient depth.
+                  </p>
+                  <code style={{ fontSize: '10px', color: 'hsl(var(--text-muted))', padding: '6px', background: 'rgba(0,0,0,0.2)', borderRadius: '4px' }}>
+                    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+                  </code>
+                </div>
+
+                {/* Type 2: Layered Ambient Shadow */}
+                <div className="shadow-ambient-layered" style={{ padding: '24px', background: 'rgba(255,255,255,0.01)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div style={{ fontSize: '13px', fontWeight: '800', color: 'hsl(var(--primary))' }}>2. Layered Ambient Shadow</div>
+                  <p style={{ fontSize: '11px', color: 'hsl(var(--text-secondary))', lineHeight: '1.4' }}>
+                    Mimics real-world light by combining a crisp occlusion layer, a medium shape layer, and a soft ambient spread.
+                  </p>
+                  <code style={{ fontSize: '10px', color: 'hsl(var(--text-muted))', padding: '6px', background: 'rgba(0,0,0,0.2)', borderRadius: '4px' }}>
+                    0 1px 2px rgba(0,0,0,0.2),<br/>
+                    0 4px 8px rgba(0,0,0,0.2),<br/>
+                    0 16px 32px rgba(0,0,0,0.35);
+                  </code>
+                </div>
+
+                {/* Type 3: Saturated Dark-Mode Glow */}
+                <div className="shadow-saturated-glow" style={{ padding: '24px', background: 'rgba(139, 92, 246, 0.01)', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div style={{ fontSize: '13px', fontWeight: '800', color: 'hsl(var(--accent))' }}>3. Saturated Dark-Mode Glow</div>
+                  <p style={{ fontSize: '11px', color: 'hsl(var(--text-secondary))', lineHeight: '1.4' }}>
+                    Tuned to the background color (e.g. warm violet). Prevents shadows from disappearing on dark obsidian panels.
+                  </p>
+                  <code style={{ fontSize: '10px', color: 'hsl(var(--text-muted))', padding: '6px', background: 'rgba(0,0,0,0.2)', borderRadius: '4px' }}>
+                    0 2px 4px rgba(139,92,246,0.05),<br/>
+                    0 8px 16px rgba(139,92,246,0.08),<br/>
+                    0 24px 48px rgba(139,92,246,0.15);
+                  </code>
+                </div>
+
+                {/* Type 4: Glassmorphic Ambient Glow */}
+                <div className="shadow-glassmorphic-glow" style={{ padding: '24px', borderRadius: 'var(--radius-md)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div style={{ fontSize: '13px', fontWeight: '800', color: 'white' }}>4. Glassmorphic Apple Shadow</div>
+                  <p style={{ fontSize: '11px', color: 'hsl(var(--text-secondary))', lineHeight: '1.4' }}>
+                    Uses a semi-translucent backdrop-blur frame, a subtle internal highlight line, and a deep ambient drop-shadow.
+                  </p>
+                  <code style={{ fontSize: '10px', color: 'hsl(var(--text-muted))', padding: '6px', background: 'rgba(0,0,0,0.2)', borderRadius: '4px' }}>
+                    inset 0 1px 1px rgba(255,255,255,0.12),<br/>
+                    0 4px 10px rgba(0,0,0,0.4),<br/>
+                    0 20px 40px rgba(0,0,0,0.5);
+                  </code>
+                </div>
+              </div>
+            </div>
+
           </div>
         )}
 
